@@ -159,6 +159,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapFailed, setMapFailed] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<string, HTMLElement>());
   const activeId = filteredCases.some((item) => item.id === selectedId)
     ? selectedId
@@ -166,6 +167,19 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
   const suggestions = filteredCases.length
     ? []
     : getFilterSuggestions(cases, filters, (item) => getCaseRisk(item, locale));
+  function changeView(nextView: "list" | "map") {
+    setView(nextView);
+    requestAnimationFrame(() => {
+      const target = nextView === "list" ? listRef.current : mapRef.current;
+      target?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
+  }
+
   function selectMarker(id: string) {
     setSelectedId(id);
     cards.current
@@ -229,7 +243,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
           <button
             type="button"
             aria-pressed={view === "list"}
-            onClick={() => setView("list")}
+            onClick={() => changeView("list")}
             className="rise-action flex-1 whitespace-nowrap rounded-md border border-[color:var(--color-border)] bg-white px-2 py-2 text-sm font-semibold sm:flex-none sm:px-4"
           >
             {ui.listView}
@@ -238,7 +252,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
             <button
               type="button"
               aria-pressed={view === "map"}
-              onClick={() => setView("map")}
+              onClick={() => changeView("map")}
               className="rise-action flex-1 whitespace-nowrap rounded-md border border-[color:var(--color-border)] bg-white px-2 py-2 text-sm font-semibold sm:flex-none sm:px-4"
             >
               {ui.mapView}
@@ -280,7 +294,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
         <div className="min-h-0 overflow-hidden">
           <aside
             aria-label={dict.mapExplorer.filters}
-            className="min-w-0 rounded-lg border border-[color:var(--color-border)] bg-white p-4 shadow-sm"
+            className="rise-map-filters__panel min-w-0 rounded-lg border border-[color:var(--color-border)] bg-white p-4 shadow-sm"
           >
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
@@ -397,7 +411,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
         ) : view !== "list" ? (
           <div
             ref={mapRef}
-            className={`${view === "auto" ? "hidden md:block " : ""}overflow-hidden rounded-lg border border-[color:var(--color-border)] bg-white shadow-sm`}
+            className={`${view === "auto" ? "hidden md:block " : ""}scroll-mt-6 overflow-hidden rounded-lg border border-[color:var(--color-border)] bg-white shadow-sm`}
           >
             <MapLoader
               cases={filteredCases}
@@ -409,7 +423,10 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
             />
           </div>
         ) : null}
-        <div className="grid gap-4 md:grid-cols-2">
+        <div
+          ref={listRef}
+          className={`${view === "map" && !mapFailed ? "hidden" : "grid"} scroll-mt-6 gap-4 md:grid-cols-2`}
+        >
           {filteredCases.map((item) => (
             <article
               key={item.id}
@@ -425,10 +442,7 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
                   aria-pressed={activeId === item.id}
                   onClick={() => {
                     setSelectedId(item.id);
-                    setView("map");
-                    requestAnimationFrame(() =>
-                      mapRef.current?.scrollIntoView({ block: "nearest" }),
-                    );
+                    changeView("map");
                   }}
                   className="rise-action mb-3 rounded border px-3 py-2 text-sm"
                 >

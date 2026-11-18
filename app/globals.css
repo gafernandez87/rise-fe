@@ -1182,12 +1182,16 @@ a {
   }
 
   .rise-map-filters {
-    position: sticky;
-    top: 1.5rem;
     grid-column: 2;
     grid-row: 2;
     align-self: start;
     margin-bottom: 0;
+  }
+
+  .rise-map-filters__panel {
+    border-radius: 0;
+    border-width: 0 0 0 1px;
+    box-shadow: none;
   }
 }
 

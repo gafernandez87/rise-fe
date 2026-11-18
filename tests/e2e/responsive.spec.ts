@@ -197,6 +197,9 @@ for (const width of widths) {
       await visit(page, "/mapa");
       await page.getByRole("button", { name: "Ver mapa", exact: true }).click();
       await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible();
+      await expect(page.getByRole("button", { name: "Ubicar en el mapa", exact: true }).first()).toBeHidden();
+      await page.getByRole("button", { name: "Ver lista", exact: true }).click();
+      await expect(page.locator(".leaflet-container")).toHaveCount(0);
       await page.getByRole("button", { name: "Ubicar en el mapa", exact: true }).first().click();
       const map = page.locator(".leaflet-container");
       const popup = map.locator(".rise-map-popup");
