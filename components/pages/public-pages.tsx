@@ -907,6 +907,16 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
     notFound();
   }
 
+  const videoUrl = "https://www.youtube.com/watch?v=q5amDo_Q1Mk";
+  const featuredVideo = slug === "chile"
+    ? country.referenceRecords?.find((source) => source.reviewed && source.url === videoUrl)
+    : undefined;
+  const videoTitle = {
+    es: "Restauración de humedales urbanos frente a inundaciones",
+    en: "Restoring urban wetlands to reduce flood risk",
+    pt: "Restauração de áreas úmidas urbanas para reduzir o risco de inundações",
+  }[locale];
+
   return (
     <PublicChrome locale={locale} currentPath={currentPath}>
       <main>
@@ -940,7 +950,28 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
                 ) : null}
               </div>
             </div>
-            <dl className="grid min-w-0 gap-x-6 gap-y-6 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-5 sm:grid-cols-2 lg:p-6">
+            {featuredVideo && (
+              <section className="overflow-hidden rounded-xl border border-[color:var(--color-border)] bg-white shadow-sm">
+                <iframe
+                  className="block aspect-video w-full bg-black"
+                  src="https://www.youtube-nocookie.com/embed/q5amDo_Q1Mk"
+                  title={videoTitle}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+                <div className="space-y-2 p-5">
+                  <h2 className="text-xl font-semibold leading-tight">{videoTitle}</h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span>{featuredVideo.organization}</span>
+                    <a href={videoUrl} target="_blank" rel="noreferrer" className="font-semibold text-[color:var(--color-primary)] underline">
+                      {{ es: "Ver en YouTube", en: "Watch on YouTube", pt: "Assistir no YouTube" }[locale]}
+                    </a>
+                  </div>
+                </div>
+              </section>
+            )}
+            <dl className={`${featuredVideo ? "lg:col-span-2 lg:grid-cols-4" : ""} grid min-w-0 gap-x-6 gap-y-6 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface-muted)] p-5 sm:grid-cols-2 lg:p-6`}>
               <div>
                 <dt className="text-sm font-semibold">{dict.common.mainRisk}</dt>
                 <dd className="mt-1 text-sm text-[color:var(--color-muted)]">{country.mainRisk}</dd>
@@ -957,7 +988,7 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
                 <dt className="text-sm font-semibold">{dict.common.identifiedMeasures}</dt>
                 <dd className="mt-1 text-sm text-[color:var(--color-muted)]">{country.measuresCount}</dd>
               </div>
-              <div className="border-t border-[color:var(--color-border)] pt-5 sm:col-span-2">
+              <div className="border-t border-[color:var(--color-border)] pt-5 col-span-full">
                 <dt className="text-sm font-semibold">{getUiCopy(locale).publishedCases}</dt>
                 <dd className="mt-1 text-sm"><Link className="underline" href={mapFilterPath(locale, "country", country.name)}>{mapCases.filter((item) => normalizeFilterValue(item.country ?? "") === normalizeFilterValue(originalCountry?.name ?? country.name)).length}</Link></dd>
                 <p className="mt-2 text-xs text-[color:var(--color-muted)]">{getUiCopy(locale).coverageNote}</p>
@@ -969,7 +1000,10 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
         <section className="page-shell py-10">
           <CountryProfileSections profile={country} locale={locale} />
         </section>
-        <EditorialDetails record={country} locale={locale} />
+        <EditorialDetails
+          record={{ ...country, referenceRecords: country.referenceRecords?.filter((source) => source !== featuredVideo) }}
+          locale={locale}
+        />
         {countryReportPages[slug] && (
           <aside className="page-shell pb-10">
             <a className="flex items-center justify-between gap-4 rounded-lg bg-emerald-50 p-5 font-semibold text-emerald-900 hover:underline"
