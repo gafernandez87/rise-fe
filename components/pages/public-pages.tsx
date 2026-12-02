@@ -1,4 +1,6 @@
 import { LinkedText } from "@/components/cases/linked-text";
+import { countryReportPages, regionalReportPdf, reportFigures } from "@/lib/regional-report";
+import { ReportNavBadge } from "@/components/layout/report-nav-badge";
 import { riseNavItems } from "@/lib/rise-navigation";
 import { localizeRecord } from "@/lib/content-translations";
 import type { ReactNode } from "react";
@@ -120,7 +122,11 @@ function StoryThemeIcon({ story }: { story: ResilienceStory }) {
 }
 
 const collaboratorOrganizations = [...organizations.support, ...organizations.participants];
-const homeIntroCardIcons = [BookOpen, Leaf, AlertTriangle] as const;
+const homeIntroStyles = [
+  { Icon: AlertTriangle, color: "bg-amber-100 text-amber-900" },
+  { Icon: Leaf, color: "bg-emerald-100 text-emerald-900" },
+  { Icon: BookOpen, color: "bg-sky-100 text-sky-900" },
+];
 const homeCardActionClassName =
   "rise-action inline-flex w-full items-center justify-center rounded-md border border-[color:var(--color-border)] bg-white px-5 py-3 text-sm font-semibold text-[color:var(--color-primary)] transition hover:border-[color:var(--color-primary)] hover:bg-[color:var(--color-surface-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-primary)]";
 const storySectionIcons: LucideIcon[] = [AlertTriangle, Handshake, BookOpenText, Sprout];
@@ -135,6 +141,7 @@ function PublicChrome({ locale, currentPath, children }: PublicPageProps & { chi
           {riseNavItems.map(({ href, label }) => (
             <Link key={href} href={localizedPath(href, locale)} aria-current={currentPath === href ? "page" : undefined}>
               {label[locale]}
+              {href === "/informe-regional" && <ReportNavBadge locale={locale} />}
             </Link>
           ))}
         </div>
@@ -172,6 +179,13 @@ function SiteFooter({ locale }: { locale: Locale }) {
             loading="eager"
           />
         </Link>
+        <nav aria-label={{ es: "Navegación del pie", en: "Footer navigation", pt: "Navegação do rodapé" }[locale]} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold lg:flex-nowrap lg:whitespace-nowrap">
+          {riseNavItems.filter(({ href }) => ["/mapa", "/perfiles", "/metodologia", "/informe-regional"].includes(href)).map(({ href, label }) => (
+            <Link key={href} href={localizedPath(href, locale)} className="hover:underline">
+              {href === "/mapa" ? dict.home.ctaMap : href === "/perfiles" ? dict.home.profilesEyebrow : label[locale]}
+            </Link>
+          ))}
+        </nav>
         <div className="flex items-center gap-3 text-sm font-semibold">
           <span>{dict.footer.findUsOn}</span>
           <Link
@@ -309,7 +323,10 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
     getMapCases(),
   ]);
   const stories = originalStories.map((item) => localizeRecord(item, locale));
-  const cases = localizeCases(publishedCases, locale);
+  const featuredCases = [["argentina", "chile"], ["colombia"], ["mexico", "honduras"]].flatMap((countries) => {
+    const item = publishedCases.find((entry) => countries.includes(getCountrySlugFromName(entry.country) ?? ""));
+    return item ? [localizeCase(item, locale)] : [];
+  });
   const localizedMapCases = localizeMapCases(mapCases, locale);
 
   return (
@@ -338,7 +355,14 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
                   {{ es: "Encuentra experiencias para adaptar tu territorio", en: "Find experiences to adapt your territory", pt: "Encontre experiências para adaptar seu território" }[locale]}
                   <input name="q" type="search" className="min-w-0 w-full rounded border border-[color:var(--color-border)] bg-white px-3 py-3 text-base font-normal" placeholder={dict.mapExplorer.searchPlaceholder} />
                 </label>
-                <button type="submit" className="rise-action rounded bg-[color:var(--color-primary)] px-5 py-3 text-sm font-semibold text-white">{dict.mapExplorer.search}</button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="submit" className="rise-action rounded bg-[color:var(--color-primary)] px-4 py-3 text-sm font-semibold text-white">{dict.mapExplorer.search}</button>
+                  {{ es: ["Sequía", "Manglar", "Calor"], en: ["Drought", "Mangrove", "Heat"], pt: ["Seca", "Mangue", "Calor"] }[locale].map((term) => (
+                    <Link key={term} href={localizedPath(`/mapa?q=${encodeURIComponent(term)}`, locale)} className="rounded-full border px-2.5 py-1 text-sm font-semibold hover:underline">
+                      {term}
+                    </Link>
+                  ))}
+                </div>
               </form>
             </div>
             <article className="rise-map-card overflow-hidden rounded-lg border border-[color:var(--color-border)] bg-white shadow-sm">
@@ -385,7 +409,7 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
         <section className="border-y border-[color:var(--color-border)] bg-white py-14">
           <div className="page-shell grid gap-5 md:grid-cols-3">
             {dict.home.introCards.map((card, index) => {
-              const Icon = homeIntroCardIcons[index] ?? BookOpen;
+              const { Icon, color } = homeIntroStyles[index];
 
               return (
                 <Link
@@ -393,7 +417,7 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
                   href={localizedPath(card.href, locale)}
                   className="rise-card group rounded-lg border border-[color:var(--color-border)] p-5 transition hover:border-[color:var(--color-primary)] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-primary)]"
                 >
-                  <span className="mb-4 grid h-12 w-12 place-items-center rounded-md bg-[color:var(--color-surface-muted)] text-[color:var(--color-primary)] transition group-hover:bg-[color:var(--color-primary)] group-hover:text-white">
+                  <span className={`mb-4 grid h-12 w-12 place-items-center rounded-md ${color}`}>
                     <Icon aria-hidden="true" className="h-7 w-7" strokeWidth={1.8} />
                   </span>
                   <h3 className="text-xl font-semibold">{card.title}</h3>
@@ -495,7 +519,7 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
             aria-label={dict.home.casesTitle}
             tabIndex={0}
           >
-            {cases.slice(0, 3).map((item) => (
+            {featuredCases.map((item) => (
               <CaseCard key={item.id} item={item} locale={locale} actionVariant="button" />
             ))}
           </div>
@@ -946,6 +970,15 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
           <CountryProfileSections profile={country} locale={locale} />
         </section>
         <EditorialDetails record={country} locale={locale} />
+        {countryReportPages[slug] && (
+          <aside className="page-shell pb-10">
+            <a className="flex items-center justify-between gap-4 rounded-lg bg-emerald-50 p-5 font-semibold text-emerald-900 hover:underline"
+              href={`${regionalReportPdf}#page=${countryReportPages[slug]}`} target="_blank">
+              {{ es: `Leé el análisis de ${country.name} en el Informe Regional RISE`, en: `Read the analysis of ${country.name} in the RISE Regional Report`, pt: `Leia a análise de ${country.name} no Relatório Regional RISE` }[locale]}
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </aside>
+        )}
       </main>
     </PublicChrome>
   );
@@ -955,7 +988,6 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
   const dict = getDictionary(locale);
   const countries = getLocalizedCountries(locale);
 
-  const pdfUrl = "/informes/informe-regional-rise-claac.pdf";
 
   return (
     <PublicChrome locale={locale} currentPath={currentPath}>
@@ -972,14 +1004,14 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={pdfUrl}
+                  href={regionalReportPdf}
                   download
                   className="rise-action rounded-md bg-[color:var(--color-primary)] px-4 py-2 text-sm font-semibold text-white"
                 >
                   {dict.report.downloadPdf}
                 </a>
                 <a
-                  href={pdfUrl} target="_blank"
+                  href={regionalReportPdf} target="_blank"
                   className="rise-action rounded-md border border-[color:var(--color-border)] px-4 py-2 text-sm font-semibold"
                 >
                   {dict.report.readOnline}
@@ -1007,9 +1039,13 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
-            {dict.report.findings.map((finding) => (
-              <article key={finding} className="rounded-lg border border-[color:var(--color-border)] bg-white p-4">
-                <p className="text-sm leading-6 text-[color:var(--color-muted)]">{finding}</p>
+            {reportFigures.map((finding) => (
+              <article key={finding.page} className="flex flex-col items-start gap-3 rounded-lg border border-[color:var(--color-border)] bg-white p-4">
+                <strong className="text-3xl text-[color:var(--color-primary)]">{finding.value}</strong>
+                <p className="text-sm leading-6">{finding[locale]}</p>
+                <a href={`${regionalReportPdf}#page=${finding.page}`} target="_blank" className="mt-auto text-sm font-semibold underline">
+                  {{ es: "Ver pág.", en: "See p.", pt: "Ver pág." }[locale]} {finding.page}
+                </a>
               </article>
             ))}
           </div>
@@ -1119,8 +1155,8 @@ export async function CasePageView({ locale, currentPath, slug }: PublicPageProp
   const measureLabels = getCaseMeasureLabels(item);
   const relatedStory = getRelatedStoryForCase(item, originalStories.map((story) => localizeRecord(story, locale)));
   const classificationChips = [
-    { href: mapFilterPath(locale, "risk", caseRisk), label: caseRisk },
-    ...measureLabels.map((label) => ({ href: mapFilterPath(locale, "measure", label), label })),
+    { href: mapFilterPath(locale, "risk", caseRisk), label: caseRisk, risk: true },
+    ...measureLabels.map((label) => ({ href: mapFilterPath(locale, "measure", label), label, risk: false })),
   ];
   const baseSections = [
     [dict.case.measureSummary, item.shortDescription],
@@ -1171,9 +1207,9 @@ export async function CasePageView({ locale, currentPath, slug }: PublicPageProp
                     <Link
                       key={`${chip.href}-${chip.label}`}
                       href={chip.href}
-                      className="rise-action inline-flex min-h-9 items-center rounded-full border border-[color:var(--color-primary)] bg-white px-3 py-1 text-sm font-semibold text-[color:var(--color-primary)] transition hover:bg-[color:var(--color-surface-muted)]"
+                      className={`rise-action inline-flex min-h-9 items-center rounded-full border px-3 py-1 text-sm font-semibold hover:underline ${chip.risk ? "border-amber-300 bg-amber-50 text-amber-900" : "border-emerald-300 bg-emerald-50 text-emerald-900"}`}
                     >
-                      {chip.label}
+                      {chip.risk ? { es: "Amenaza", en: "Hazard", pt: "Ameaça" }[locale] : { es: "Medida", en: "Measure", pt: "Medida" }[locale]} · {chip.label}
                     </Link>
                   ))}
                 </div>

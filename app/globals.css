@@ -846,6 +846,13 @@ a {
     transform 160ms ease;
 }
 
+@media (min-width: 721px) {
+  .claac-header__submenu--rise {
+    width: max-content;
+    min-width: 14rem;
+  }
+}
+
 .claac-header__menu--open .claac-header__submenu {
   opacity: 1;
   visibility: visible;

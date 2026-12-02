@@ -421,6 +421,9 @@ export function MapExplorer({ cases, categories, locale }: MapExplorerProps) {
               onSelect={selectMarker}
               onError={() => setMapFailed(true)}
             />
+            <p className="border-t px-4 py-3 text-sm leading-6">
+              {{ es: "Los marcadores representan experiencias documentadas por RISE. No muestran la totalidad de iniciativas ni el mapa de riesgo físico de la región.", en: "Markers represent experiences documented by RISE. They do not show every initiative or map the region’s physical risks.", pt: "Os marcadores representam experiências documentadas pelo RISE. Não mostram todas as iniciativas nem o mapa de risco físico da região." }[locale]}
+            </p>
           </div>
         ) : null}
         <div

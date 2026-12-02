@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ReportNavBadge } from "@/components/layout/report-nav-badge";
 import { riseNavItems } from "@/lib/rise-navigation";
 import { defaultLocale, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -149,7 +150,7 @@ export function SiteHeader({ locale = defaultLocale, currentPath }: SiteHeaderPr
               <span>RISE</span>
               <span className="claac-header__caret" aria-hidden="true" />
             </button>
-            <div id={riseSubmenuId} className="claac-header__submenu">
+            <div id={riseSubmenuId} className="claac-header__submenu claac-header__submenu--rise">
               {riseNavItems.map((item) => {
                 const isActive = isRisePathActive(currentPath, item.href);
 
@@ -162,6 +163,7 @@ export function SiteHeader({ locale = defaultLocale, currentPath }: SiteHeaderPr
                     onClick={closeMenus}
                   >
                     {item.label[locale]}
+                    {item.href === "/informe-regional" && <ReportNavBadge locale={locale} />}
                   </Link>
                 );
               })}

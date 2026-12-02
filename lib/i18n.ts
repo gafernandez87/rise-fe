@@ -329,9 +329,9 @@ const dictionaries = {
       ],
       introCards: [
         {
-          title: "Historias de resiliencia",
-          href: "/historias",
-          text: "Relatos multimedia sobre comunidades, juventudes y soluciones locales.",
+          title: "Riesgos climáticos",
+          href: "/perfiles",
+          text: "Identificación de amenazas, exposición y vulnerabilidades por país.",
         },
         {
           title: "Medidas de adaptación",
@@ -339,9 +339,9 @@ const dictionaries = {
           text: "Documentación de acciones que ya están fortaleciendo la resiliencia.",
         },
         {
-          title: "Riesgos climáticos",
-          href: "/perfiles",
-          text: "Identificación de amenazas, exposición y vulnerabilidades por país.",
+          title: "Historias de resiliencia",
+          href: "/historias",
+          text: "Relatos multimedia sobre comunidades, juventudes y soluciones locales.",
         },
       ],
       profilesEyebrow: "Perfiles de país",
@@ -459,7 +459,7 @@ const dictionaries = {
       openPdf: "Abrir PDF en otra pestaña",
       summaryTitle: "Resumen ejecutivo",
       summaryText:
-        "Esta versión web deja preparada la lectura online del informe, sus principales hallazgos, visualizaciones clave, enlaces a perfiles nacionales e historias multimedia.",
+        "Tres cifras del informe muestran el alcance de la sequía, la exposición en las ciudades y las brechas para evaluar la adaptación.",
       linkedProfiles: "Perfiles vinculados",
       findings: [
         "Los riesgos climáticos prioritarios se intensifican cuando coinciden con desigualdad territorial.",
@@ -604,9 +604,9 @@ const dictionaries = {
         "The project works in Chile, Argentina, Colombia, Mexico, Brazil and Honduras to develop climate risk and vulnerability profiles, identify existing adaptation measures and tell stories about youth facing climate change.",
       ],
       introCards: [
-        { title: "Resilience stories", href: "/historias", text: "Multimedia stories about communities, youth and local solutions." },
-        { title: "Adaptation measures", href: "/mapa", text: "Documentation of actions that are already strengthening resilience." },
         { title: "Climate risks", href: "/perfiles", text: "Identification of threats, exposure and vulnerabilities by country." },
+        { title: "Adaptation measures", href: "/mapa", text: "Documentation of actions that are already strengthening resilience." },
+        { title: "Resilience stories", href: "/historias", text: "Multimedia stories about communities, youth and local solutions." },
       ],
       profilesEyebrow: "Country profiles",
       profilesTitle: "Six national diagnostics",
@@ -700,9 +700,8 @@ const dictionaries = {
     },
     report: {
       eyebrow: "Regional report",
-      title: "RISE: risk, adaptation and youth resilience",
-      text:
-        "The RISE regional report gathers the main findings from the climate risk and vulnerability analysis in six Latin American countries, along with adaptation measures and resilience stories.",
+      title: "Adapting to a changing climate:",
+      text: "Is Latin America prepared?\nProduced by CLAAC as part of the RISE project, this report examines Latin America’s climate hazards, vulnerabilities and capacity to adapt, with a focus on Argentina, Brazil, Chile, Colombia, Honduras and Mexico. It shows that water links the main risks, that inequalities magnify their impacts and that the greatest challenge lies in putting plans into action at the local level.",
       downloadPdf: "Download PDF",
       readOnline: "Read online",
       cover: "Cover",
@@ -711,7 +710,7 @@ const dictionaries = {
       openPdf: "Open PDF in a new tab",
       summaryTitle: "Executive summary",
       summaryText:
-        "This web version prepares the online reading experience for the report, its main findings, key visualizations, links to national profiles and multimedia stories.",
+        "Three figures from the report illustrate the reach of drought, exposure in cities and gaps in tracking adaptation.",
       linkedProfiles: "Linked profiles",
       findings: [
         "Priority climate risks intensify when they overlap with territorial inequality.",
@@ -849,9 +848,9 @@ const dictionaries = {
         "O projeto trabalha no Chile, Argentina, Colombia, Mexico, Brasil e Honduras para desenvolver perfis de risco e vulnerabilidade climatica, identificar medidas de adaptacao existentes e contar historias sobre juventudes diante da mudanca climatica.",
       ],
       introCards: [
-        { title: "Historias de resiliencia", href: "/historias", text: "Relatos multimedia sobre comunidades, juventudes e solucoes locais." },
-        { title: "Medidas de adaptacao", href: "/mapa", text: "Documentacao de acoes que ja fortalecem a resiliencia." },
         { title: "Riscos climaticos", href: "/perfiles", text: "Identificacao de ameacas, exposicao e vulnerabilidades por pais." },
+        { title: "Medidas de adaptacao", href: "/mapa", text: "Documentacao de acoes que ja fortalecem a resiliencia." },
+        { title: "Historias de resiliencia", href: "/historias", text: "Relatos multimedia sobre comunidades, juventudes e solucoes locais." },
       ],
       profilesEyebrow: "Perfis de pais",
       profilesTitle: "Seis diagnosticos nacionais",
@@ -945,9 +944,8 @@ const dictionaries = {
     },
     report: {
       eyebrow: "Relatorio regional",
-      title: "RISE: risco, adaptacao e resiliencia juvenil",
-      text:
-        "O relatorio regional RISE reune os principais achados da analise de risco e vulnerabilidade climatica em seis paises da America Latina, junto com medidas de adaptacao e historias de resiliencia.",
+      title: "Adaptação a um clima em mudança:",
+      text: "A América Latina está preparada?\nElaborado pela CLAAC no âmbito do projeto RISE, este relatório analisa as ameaças climáticas, as vulnerabilidades e as capacidades de adaptação da América Latina, com foco na Argentina, no Brasil, no Chile, na Colômbia, em Honduras e no México. O relatório mostra que a água conecta os principais riscos, que as desigualdades ampliam os impactos e que o maior desafio é colocar os planos em prática nos territórios.",
       downloadPdf: "Baixar PDF",
       readOnline: "Ler online",
       cover: "Capa",
@@ -956,7 +954,7 @@ const dictionaries = {
       openPdf: "Abrir PDF em outra aba",
       summaryTitle: "Resumo executivo",
       summaryText:
-        "Esta versao web deixa preparada a leitura online do relatorio, seus principais achados, visualizacoes-chave, links para perfis nacionais e historias multimedia.",
+        "Três números do relatório mostram o alcance da seca, a exposição nas cidades e as lacunas no acompanhamento da adaptação.",
       linkedProfiles: "Perfis vinculados",
       findings: [
         "Os riscos climaticos prioritarios se intensificam quando coincidem com desigualdade territorial.",
