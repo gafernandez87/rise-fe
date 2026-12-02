@@ -955,6 +955,8 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
   const dict = getDictionary(locale);
   const countries = getLocalizedCountries(locale);
 
+  const pdfUrl = "/informes/informe-regional-rise-claac.pdf";
+
   return (
     <PublicChrome locale={locale} currentPath={currentPath}>
       <main>
@@ -965,31 +967,34 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
                 {dict.report.eyebrow}
               </p>
               <h1 className="mt-2 text-4xl font-semibold">{dict.report.title}</h1>
-              <p className="mt-4 text-lg leading-8 text-[color:var(--color-muted)]">
+              <p className="mt-4 whitespace-pre-line text-lg leading-8 text-[color:var(--color-muted)]">
                 {dict.report.text}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <p className="self-center text-sm text-[color:var(--color-muted)]">{getUiCopy(locale).pdfUnavailable}</p>
                 <a
-                  href="#resumen"
+                  href={pdfUrl}
+                  download
+                  className="rise-action rounded-md bg-[color:var(--color-primary)] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  {dict.report.downloadPdf}
+                </a>
+                <a
+                  href={pdfUrl} target="_blank"
                   className="rise-action rounded-md border border-[color:var(--color-border)] px-4 py-2 text-sm font-semibold"
                 >
                   {dict.report.readOnline}
                 </a>
               </div>
             </div>
-            <div className="rise-report-cover grid aspect-[3/4] place-items-center rounded-lg bg-[color:var(--color-surface-muted)] p-8 text-center">
-              <RiseLogo
-                locale={locale}
-                className="rise-report-cover__logo h-auto w-full max-w-[320px]"
-                decorative
+            <div className="rise-report-cover flex items-center justify-end rounded-lg bg-[#d74d39]">
+              <Image
+                src="/informes/portada-regional.jpg"
+                alt={dict.report.coverAlt}
+                width={564}
+                height={790}
+                sizes="(min-width: 1024px) 22rem, 100vw"
+                className="h-auto w-full max-w-full object-contain lg:h-[clamp(16rem,36vw,30rem)] lg:w-auto lg:object-right"
               />
-              <div className="rise-report-cover__content">
-                <p className="text-sm font-semibold uppercase tracking-wide text-[color:var(--color-primary)]">
-                  {dict.report.cover}
-                </p>
-                <p className="mt-3 text-3xl font-semibold">{dict.report.coverTitle}</p>
-              </div>
             </div>
           </div>
         </section>

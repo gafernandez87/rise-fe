@@ -448,13 +448,15 @@ const dictionaries = {
     },
     report: {
       eyebrow: "Informe regional",
-      title: "RISE: riesgo, adaptación y resiliencia juvenil",
+      title: "Adaptarse a un clima cambiante:",
       text:
-        "El informe regional RISE reúne los principales hallazgos del análisis de riesgo y vulnerabilidad climática en seis países de América Latina, junto con medidas de adaptación e historias de resiliencia.",
+        "¿Está América Latina preparada?\nElaborado por la CLAAC en el marco del proyecto RISE, este informe analiza las amenazas climáticas, las vulnerabilidades y las capacidades de adaptación de América Latina, con foco en Argentina, Brasil, Chile, Colombia, Honduras y México. Muestra que el agua conecta los principales riesgos, que las desigualdades amplifican los impactos y que el mayor desafío está en pasar de los planes a la acción en los territorios.",
       downloadPdf: "Descargar PDF",
       readOnline: "Leer online",
       cover: "Portada",
       coverTitle: "Informe Regional RISE",
+      coverAlt: "Ilustración de la portada del informe con América Latina en un globo terráqueo",
+      openPdf: "Abrir PDF en otra pestaña",
       summaryTitle: "Resumen ejecutivo",
       summaryText:
         "Esta versión web deja preparada la lectura online del informe, sus principales hallazgos, visualizaciones clave, enlaces a perfiles nacionales e historias multimedia.",
@@ -705,6 +707,8 @@ const dictionaries = {
       readOnline: "Read online",
       cover: "Cover",
       coverTitle: "RISE Regional Report",
+      coverAlt: "Report cover illustration showing Latin America on a globe",
+      openPdf: "Open PDF in a new tab",
       summaryTitle: "Executive summary",
       summaryText:
         "This web version prepares the online reading experience for the report, its main findings, key visualizations, links to national profiles and multimedia stories.",
@@ -948,6 +952,8 @@ const dictionaries = {
       readOnline: "Ler online",
       cover: "Capa",
       coverTitle: "Relatorio Regional RISE",
+      coverAlt: "Ilustração da capa do relatório com a América Latina em um globo terrestre",
+      openPdf: "Abrir PDF em outra aba",
       summaryTitle: "Resumo executivo",
       summaryText:
         "Esta versao web deixa preparada a leitura online do relatorio, seus principais achados, visualizacoes-chave, links para perfis nacionais e historias multimedia.",
