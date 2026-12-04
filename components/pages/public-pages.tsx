@@ -240,6 +240,29 @@ function isLikelyImageUrl(url: string) {
   return /\.(avif|gif|jpe?g|png|webp)(\?.*)?$/i.test(url);
 }
 
+const featuredStoryVideoIds: Record<string, string | undefined> = {
+  argentina: "3EtNcfeFxqQ",
+  chile: "q5amDo_Q1Mk",
+};
+
+function HomeStoryCover({ story, locale }: { story: ResilienceStory; locale: Locale }) {
+  const videoId = featuredStoryVideoIds[story.slug];
+  if (!videoId || story.mediaUrl) return <StoryMedia story={story} locale={locale} />;
+
+  return (
+    <Link href={localizedPath(`/perfiles/${story.slug}`, locale)} className="block overflow-hidden rounded-md">
+      <Image
+        src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`}
+        alt={{ es: `Ver video de ${story.country}`, en: `Watch the video from ${story.country}`, pt: `Ver vídeo de ${story.country}` }[locale]}
+        width={1280}
+        height={720}
+        className="aspect-video w-full object-cover"
+        unoptimized
+      />
+    </Link>
+  );
+}
+
 function StoryMedia({
   locale,
   story,
@@ -322,7 +345,10 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
     getPublishedStories(),
     getMapCases(),
   ]);
-  const stories = originalStories.map((item) => localizeRecord(item, locale));
+  const storyPriority = new Map([["chile", 0], ["argentina", 1]]);
+  const stories = originalStories
+    .map((item) => localizeRecord(item, locale))
+    .sort((a, b) => (storyPriority.get(a.slug) ?? 2) - (storyPriority.get(b.slug) ?? 2));
   const featuredCases = [["argentina", "chile"], ["colombia"], ["mexico", "honduras"]].flatMap((countries) => {
     const item = publishedCases.find((entry) => countries.includes(getCountrySlugFromName(entry.country) ?? ""));
     return item ? [localizeCase(item, locale)] : [];
@@ -487,9 +513,9 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
               aria-label={dict.home.storiesTitle}
               tabIndex={0}
             >
-              {stories.slice(0, 3).map((story) => (
+              {stories.slice(0, 6).map((story) => (
                 <article key={story.id} className="rounded-lg border border-white/15 p-4">
-                  <StoryMedia locale={locale} story={story} />
+                  <HomeStoryCover locale={locale} story={story} />
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/70">
                     <CountryLabel country={story.country} fallback={dict.common.latinAmerica} />
                   </p>
@@ -907,15 +933,22 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
     notFound();
   }
 
-  const videoUrl = "https://www.youtube.com/watch?v=q5amDo_Q1Mk";
-  const featuredVideo = slug === "chile"
-    ? country.referenceRecords?.find((source) => source.reviewed && source.url === videoUrl)
-    : undefined;
-  const videoTitle = {
-    es: "Restauración de humedales urbanos frente a inundaciones",
-    en: "Restoring urban wetlands to reduce flood risk",
-    pt: "Restauração de áreas úmidas urbanas para reduzir o risco de inundações",
-  }[locale];
+  const youtubeWatchUrl = /^https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})$/;
+  const featuredVideo = country.referenceRecords?.find((source) => source.reviewed && youtubeWatchUrl.test(source.url ?? ""));
+  const videoId = featuredVideo?.url?.match(youtubeWatchUrl)?.[1];
+  const titles: Record<string, Record<Locale, string>> = {
+    q5amDo_Q1Mk: {
+      es: "Restauración de humedales urbanos frente a inundaciones",
+      en: "Restoring urban wetlands to reduce flood risk",
+      pt: "Restauração de áreas úmidas urbanas para reduzir o risco de inundações",
+    },
+    "3EtNcfeFxqQ": {
+      es: "Alertas tempranas de incendios con satélites e IA en Argentina",
+      en: "Early fire warnings using satellites and AI in Argentina",
+      pt: "Alertas antecipados de incêndios com satélites e IA na Argentina",
+    },
+  };
+  const videoTitle = titles[videoId ?? ""]?.[locale] ?? featuredVideo?.title ?? "Video";
 
   return (
     <PublicChrome locale={locale} currentPath={currentPath}>
@@ -954,7 +987,7 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
               <section className="overflow-hidden rounded-xl border border-[color:var(--color-border)] bg-white shadow-sm">
                 <iframe
                   className="block aspect-video w-full bg-black"
-                  src="https://www.youtube-nocookie.com/embed/q5amDo_Q1Mk"
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}`}
                   title={videoTitle}
                   referrerPolicy="strict-origin-when-cross-origin"
                   allow="encrypted-media; picture-in-picture; fullscreen"
@@ -964,7 +997,7 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
                   <h2 className="text-xl font-semibold leading-tight">{videoTitle}</h2>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span>{featuredVideo.organization}</span>
-                    <a href={videoUrl} target="_blank" rel="noreferrer" className="font-semibold text-[color:var(--color-primary)] underline">
+                    <a href={featuredVideo.url} target="_blank" rel="noreferrer" className="font-semibold text-[color:var(--color-primary)] underline">
                       {{ es: "Ver en YouTube", en: "Watch on YouTube", pt: "Assistir no YouTube" }[locale]}
                     </a>
                   </div>
@@ -1052,7 +1085,7 @@ export function RegionalReportPageView({ locale, currentPath }: PublicPageProps)
                 </a>
               </div>
             </div>
-            <div className="rise-report-cover flex items-center justify-end rounded-lg bg-[#d74d39]">
+            <div className="rise-report-cover flex items-center justify-end rounded-lg">
               <Image
                 src="/informes/portada-regional.jpg"
                 alt={dict.report.coverAlt}
