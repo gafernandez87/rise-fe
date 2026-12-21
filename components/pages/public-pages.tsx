@@ -243,6 +243,43 @@ function isLikelyImageUrl(url: string) {
 const featuredStoryVideoIds: Record<string, string | undefined> = {
   argentina: "3EtNcfeFxqQ",
   chile: "q5amDo_Q1Mk",
+  honduras: "sHYtRV75aOU",
+  colombia: "oTm1y5eN3vc",
+  mexico: "JlucaQ7MAbQ",
+  brasil: "8DRBRWMyLsw",
+};
+
+const videoTitles: Record<string, Record<Locale, string>> = {
+  q5amDo_Q1Mk: {
+    es: "Restauración de humedales urbanos frente a inundaciones",
+    en: "Restoring urban wetlands to reduce flood risk",
+    pt: "Restauração de áreas úmidas urbanas para reduzir o risco de inundações",
+  },
+  "3EtNcfeFxqQ": {
+    es: "Alertas tempranas de incendios con satélites e IA en Argentina",
+    en: "Early fire warnings using satellites and AI in Argentina",
+    pt: "Alertas antecipados de incêndios com satélites e IA na Argentina",
+  },
+  sHYtRV75aOU: {
+    es: "Jóvenes que protegen el bosque donde nace el agua en Honduras",
+    en: "Young people protecting the forest where water springs in Honduras",
+    pt: "Jovens que protegem a floresta onde nasce a água em Honduras",
+  },
+  oTm1y5eN3vc: {
+    es: "Niños y niñas wayuu que siembran agua en La Guajira, Colombia",
+    en: "Wayuu children sowing water in La Guajira, Colombia",
+    pt: "Crianças wayuu que semeiam água em La Guajira, Colômbia",
+  },
+  JlucaQ7MAbQ: {
+    es: "Las Chelemeras: mujeres que restauran manglares en Yucatán, México",
+    en: "Las Chelemeras: women restoring mangroves in Yucatán, Mexico",
+    pt: "Las Chelemeras: mulheres que restauram manguezais em Yucatán, México",
+  },
+  "8DRBRWMyLsw": {
+    es: "Comunidades que escriben sus propios derechos climáticos en Brasil",
+    en: "Communities writing their own climate rights in Brazil",
+    pt: "Comunidades que escrevem seus próprios direitos climáticos no Brasil",
+  },
 };
 
 function HomeStoryCover({ story, locale }: { story: ResilienceStory; locale: Locale }) {
@@ -519,8 +556,10 @@ export async function HomePageView({ locale, currentPath }: PublicPageProps) {
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/70">
                     <CountryLabel country={story.country} fallback={dict.common.latinAmerica} />
                   </p>
-                  <h3 className="mt-2 font-semibold">{story.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/75">{story.mainRisk ?? story.summary}</p>
+                  <h3 className="mt-2 font-semibold">{story.mediaUrl ? story.title : videoTitles[featuredStoryVideoIds[story.slug] ?? ""]?.[locale] ?? story.title}</h3>
+                  {(story.mediaUrl || !featuredStoryVideoIds[story.slug]) && (
+                    <p className="mt-2 text-sm leading-6 text-white/75">{story.mainRisk ?? story.summary}</p>
+                  )}
                 </article>
               ))}
             </div>
@@ -936,19 +975,7 @@ export async function CountryProfilePageView({ locale, currentPath, slug }: Publ
   const youtubeWatchUrl = /^https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})$/;
   const featuredVideo = country.referenceRecords?.find((source) => source.reviewed && youtubeWatchUrl.test(source.url ?? ""));
   const videoId = featuredVideo?.url?.match(youtubeWatchUrl)?.[1];
-  const titles: Record<string, Record<Locale, string>> = {
-    q5amDo_Q1Mk: {
-      es: "Restauración de humedales urbanos frente a inundaciones",
-      en: "Restoring urban wetlands to reduce flood risk",
-      pt: "Restauração de áreas úmidas urbanas para reduzir o risco de inundações",
-    },
-    "3EtNcfeFxqQ": {
-      es: "Alertas tempranas de incendios con satélites e IA en Argentina",
-      en: "Early fire warnings using satellites and AI in Argentina",
-      pt: "Alertas antecipados de incêndios com satélites e IA na Argentina",
-    },
-  };
-  const videoTitle = titles[videoId ?? ""]?.[locale] ?? featuredVideo?.title ?? "Video";
+  const videoTitle = videoTitles[videoId ?? ""]?.[locale] ?? featuredVideo?.title ?? "Video";
 
   return (
     <PublicChrome locale={locale} currentPath={currentPath}>
